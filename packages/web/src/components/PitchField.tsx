@@ -1570,6 +1570,8 @@ export function PitchField({
   const [draggingPosition, setDraggingPosition] = useState<Position | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [activeDragIndex, setActiveDragIndex] = useState<number | null>(null);
+  const [tapSelectedSlotIndex, setTapSelectedSlotIndex] = useState<number | null>(null);
+  const pointerStartPosRef = useRef<{ x: number; y: number } | null>(null);
   const pitchRef = useRef<HTMLDivElement | null>(null);
   const pitchRectRef = useRef<DOMRect | null>(null);
 
@@ -1641,6 +1643,7 @@ export function PitchField({
   function handlePointerDown(e: React.PointerEvent, index: number, player: Player) {
     if (!player) return;
     e.stopPropagation();
+    pointerStartPosRef.current = { x: e.clientX, y: e.clientY };
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
     } catch {
@@ -1680,11 +1683,28 @@ export function PitchField({
     } catch {
       // ignore
     }
-    const currentPoint = slotPoints?.[index] || { x: slots[index].x, y: slots[index].y };
-    const targetSlot = slotNear(currentPoint, index);
-    if (targetSlot !== null) {
-      onSwap?.(index, targetSlot);
+
+    const start = pointerStartPosRef.current;
+    const isTap = !start || Math.hypot(e.clientX - start.x, e.clientY - start.y) < 8;
+
+    if (isTap) {
+      // Suporte a toque no celular: selecionar e tocar no destino para trocar
+      if (tapSelectedSlotIndex === null) {
+        setTapSelectedSlotIndex(index);
+      } else if (tapSelectedSlotIndex === index) {
+        setTapSelectedSlotIndex(null);
+      } else {
+        onSwap?.(tapSelectedSlotIndex, index);
+        setTapSelectedSlotIndex(null);
+      }
+    } else {
+      const currentPoint = slotPoints?.[index] || { x: slots[index].x, y: slots[index].y };
+      const targetSlot = slotNear(currentPoint, index);
+      if (targetSlot !== null) {
+        onSwap?.(index, targetSlot);
+      }
     }
+
     setActiveDragIndex(null);
     setDraggingPosition(null);
     setDraggedPlayerPosition(null);
@@ -1873,6 +1893,7 @@ export function PitchField({
         ref={pitchRef}
         className={compact ? 'pitch pitch-compact' : 'pitch'}
         style={kitStyle(kitColor)}
+        onClick={() => setTapSelectedSlotIndex(null)}
         onDragOver={(e) => e.preventDefault()}
         onDrop={handlePitchDrop}
         onDragEnter={handlePitchDragEnter}
@@ -1906,11 +1927,12 @@ export function PitchField({
             ? calculateInMatchStamina(selectedPlayer, currentMatchMinute)
             : Math.round(Math.max(0, 100 - (selectedPlayer.fatigue ?? 0)))
           : 100;
+        const isTapSelected = tapSelectedSlotIndex === i;
         const badgeClass = `pitch-slot-badge${selectedPlayer ? ' filled' : ' dormant'}${
           isVacated ? ' vacated' : ''
         }${isOutOfPosition ? ' out-of-position' : ''}${slot.position === 'GK' ? ' keeper' : ''}${
           activeDragIndex === i ? ' is-dragging' : ''
-        }`;
+        }${isTapSelected ? ' tap-selected' : ''}`;
         const badgeTitle = isVacated
           ? `${selectedPlayer!.name} deixou o campo, esta posição está vaga`
           : selectedPlayer && isOutOfPosition
