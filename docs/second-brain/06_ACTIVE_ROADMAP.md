@@ -1,6 +1,6 @@
 # 06. Roadmap Ativo & Status Técnico
 > **Tags:** #roadmap #status #tasks #second-brain  
-> *Última Atualização: Setembro de 2026*
+> *Última Atualização: Dezembro de 2026*
 
 ---
 
@@ -13,7 +13,7 @@
   • Direitos de TV & Economia de Mídia    • Item 3: Depto Médico & Lesões         • Passo 1: Sala de Troféus & Hall da Fama
   • Setup Jarvis TechLead & Stream Deck   • Item 4: Base & Regime de Treino       • Passo 2: Deadline Day & Leilões ao Vivo
   • Padrão Visual Stadium Night           • Badges Especiais (Gênio/Baita/Sub-20) • WebAudio High-Fidelity Synthesizer
-  • Quiz de Perfil do Treinador           • Calibração de Overalls & GKs          • 1.252 Testes Automatizados (100% Green)
+  • Quiz de Perfil do Treinador           • Calibração de Overalls & GKs          • 1.659 Testes Automatizados (100% Green)
 \\\
 
 ---
@@ -54,7 +54,10 @@
 | **Passo 19: Editor In-Game & Customização de Times/Kits** | 🟢 Concluído | Antigravity / CCO | Kit Designer SVG em tempo real (titular/reserva, padrões e listras), editor de estádio e gramado, gerador de elenco 1-clique e exportação/importação de Mod Packs. |
 | **Passo 20: Modo Torneio Rápido & Partida Rápida (Quick Play)** | 🟢 Concluído | Antigravity / CCO | Partida rápida 1v1 (clubes ou seleções), Copas mata-mata customizadas (4, 8 ou 16 times), chaveamento com pódio e troféu sem poluição do save de carreira. |
 | **Passo 21: Modo Online Multiplayer P2P (WebRTC DataChannel)** | 🟢 Concluído | Antigravity / CCO | Salas com código (ex: `ARENA-882`), Duelos 1v1, Mini-torneios mata-mata (4 a 8 players), Fantasy Draft, STUN NAT traversal e sincronização de ticks do motor sem custo de servidor. |
-| **Fase Final: Blindagem de Segurança, Auditoria Geral & Stress Tests** | 🟡 Em Execução | Antigravity / CCO | Anti-vazamento de dados, anti path-traversal, sandbox de saves, testes de stress de 10 anos e 500 partidas, Error Boundary e auditoria de produção. |
+| **Live Match Cockpit v2 & Interrupções Táticas** | 🟢 Concluído | Antigravity / CCO | HUD Cockpit v2 completo (Fases 1-3), recurso de momentum, palestra de intervalo, reorganização sem travamento em cartão vermelho/lesão e coletiva pós-jogo. |
+| **Deploy Cloud Hosted & Estabilização Online** | 🟢 Concluído | Antigravity / CCO | Blueprint Render e Dockerfile com geração de template DB em build, correção de OOM, fast-advance no servidor e auto-recuperação de sessão/IDs de clubes. |
+| **App Mobile PWA & Android APK (Capacitor)** | 🟢 Concluído | Antigravity / CCO | Manifesto PWA, controle touch *tap-to-swap* no campinho (`PitchField.tsx`) e build Android (`Tactical-Arena-FC-debug.apk`). |
+| **Fase Final: Blindagem de Segurança, Auditoria Geral & Stress Tests** | 🟢 Concluído | Antigravity / CCO | Anti-vazamento de dados, ocultação de stack/paths em erros 500 de produção com `correlationId`, anti path-traversal, sandbox de saves, stress tests massivos e `GlobalErrorBoundary`. |
 | **Engine de Áudio de Alta Fidelidade** | 🟢 Concluído | Antigravity | WebAudio sintetizado puro (sem MP3s pesados), apitos suaves, chutes, traves e comemoração da torcida. |
 | **Fase 07: Motor Tático & Bônus de Combate (3.5)** | 🟢 Concluído | Antigravity / CCO | `squadPartnership.ts`, química de setores, bônus LEADER, evento `LEADERSHIP_RALLY`, e margem financeira por combate (`calculateCombatPerformanceBonus`). |
 
@@ -62,5 +65,5 @@
 
 ## 🧪 2. Saúde e Qualidade do Monorepo
 
-* **Total de Testes Automatizados:** **1.470+ testes** (912 em shared, 288 em server, 270 em web) — **100% Green**.
-* **Build de Produção:** Compilação 100% limpa em Vite, Server e Desktop Electron (`Tactical Arena FC 0.1.0.exe`).
+* **Total de Testes Automatizados:** **1.659 testes** (970 em shared, 301 em server, 388 em web) — **100% Green**.
+* **Build de Produção:** Compilação 100% limpa em Vite, Server, Android APK e Desktop Electron (`Tactical Arena FC 0.1.0.exe`).

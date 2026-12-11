@@ -221,4 +221,10 @@ if (fs.existsSync(flagsSrc)) {
   fs.cpSync(flagsSrc, path.join(resourcesDir, 'web-dist', 'flags'), { recursive: true });
 }
 
+const trophiesSrc = path.join(repoRoot, 'content', 'trophies');
+if (fs.existsSync(trophiesSrc)) {
+  log('Copying competition trophies into the web build for the embedded server to serve...');
+  fs.cpSync(trophiesSrc, path.join(resourcesDir, 'web-dist', 'trophies'), { recursive: true });
+}
+
 log('Resources ready at packages/desktop/resources/');

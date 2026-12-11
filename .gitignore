@@ -59,6 +59,7 @@ tools/upscaler/
 .superpowers/
 .claude/worktrees/
 .claude/settings.local.json
+.cloudflared/
 # Um PNG por execucao do teamEditorFlow.test.ts desde agosto.
 content/crests/editor-test-*
 packages/web/public/crests/editor-test-*

@@ -1,4 +1,5 @@
 import 'express-async-errors';
+import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
@@ -97,9 +98,11 @@ export function createApp() {
   }
 
   app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
-    console.error(err);
-    const message = err instanceof Error ? err.message : 'Erro interno do servidor';
-    res.status(500).json({ error: message });
+    const correlationId = randomUUID();
+    console.error(`[${correlationId}]`, err);
+    const isProduction = process.env.NODE_ENV === 'production';
+    const message = !isProduction && err instanceof Error ? err.message : 'Erro interno do servidor';
+    res.status(500).json({ error: message, correlationId });
   });
 
   return app;

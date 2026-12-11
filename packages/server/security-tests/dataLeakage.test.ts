@@ -1,7 +1,9 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import express from 'express';
 import request from 'supertest';
 import { requestBoundary } from '../src/middleware/security.js';
+
+afterEach(() => vi.unstubAllEnvs());
 
 describe('Data Leakage & Response Sanitization Tests', () => {
   const app = express();
@@ -16,5 +18,25 @@ describe('Data Leakage & Response Sanitization Tests', () => {
     expect(res.headers['x-content-type-options']).toBe('nosniff');
     expect(res.headers['referrer-policy']).toBe('no-referrer');
     expect(res.headers['x-frame-options']).toBe('DENY');
+  });
+
+  it('hides filesystem paths and internal stack details on 500 errors in production', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('APP_MODE', 'hosted');
+    vi.stubEnv('DESKTOP_MODE', 'false');
+    vi.stubEnv('JWT_SECRET', 'production-test-secret-at-least-32-chars!!');
+
+    const { createApp } = await import('../src/app.js');
+    const prodApp = createApp();
+
+    const badJsonRes = await request(prodApp)
+      .post('/auth/login')
+      .set('Content-Type', 'application/json')
+      .send('{"broken":');
+
+    expect(badJsonRes.status).toBe(500);
+    expect(badJsonRes.body.error).toBe('Erro interno do servidor');
+    expect(badJsonRes.body.correlationId).toMatch(/^[0-9a-f-]{36}$/i);
+    expect(JSON.stringify(badJsonRes.body)).not.toContain('SyntaxError');
   });
 });
